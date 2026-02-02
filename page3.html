@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I’m Truly Sorry 🤍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #2b1b23, #0f0a0d);
+    font-family: 'Segoe UI', sans-serif;
+    cursor: pointer;
+}
+
+/* 🌸 Falling Petals */
+.petals span {
+    position: fixed;
+    top: -50px;
+    font-size: 20px;
+    animation: fall 12s linear infinite;
+    opacity: 0.7;
+}
+
+.petals span:nth-child(1) { left: 10%; }
+.petals span:nth-child(2) { left: 30%; animation-delay: 3s; }
+.petals span:nth-child(3) { left: 50%; animation-delay: 6s; }
+.petals span:nth-child(4) { left: 70%; animation-delay: 2s; }
+.petals span:nth-child(5) { left: 90%; animation-delay: 5s; }
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+    }
+}
+
+/* 🕯️ Candle Light Glow */
+.candle {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(255,200,150,0.3), transparent 60%);
+    animation: flicker 3s infinite alternate;
+    z-index: 0;
+}
+
+@keyframes flicker {
+    from { opacity: 0.6; }
+    to { opacity: 0.9; }
+}
+
+/* 💌 Card */
+.card {
+    position: relative;
+    z-index: 2;
+    width: 360px;
+    padding: 45px;
+    text-align: center;
+    background: rgba(255,255,255,0.95);
+    border-radius: 30px;
+    animation: fadeUp 1.6s ease;
+    box-shadow:
+        0 0 30px rgba(255,180,180,0.6),
+        0 30px 60px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    color: #b0004b;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* 💗 Heart Pulse */
+.heart {
+    font-size: 36px;
+    margin-top: 18px;
+    animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+/* ✨ Sparkles */
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 14px;
+    animation: spark 1s forwards;
+}
+
+@keyframes spark {
+    to {
+        opacity: 0;
+        transform: scale(2) translateY(-20px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 Petals -->
+<div class="petals">
+    <span>🌸</span>
+    <span>🌸</span>
+    <span>🌸</span>
+    <span>🌸</span>
+    <span>🌸</span>
+</div>
+
+<!-- 🕯️ Candle Glow -->
+<div class="candle"></div>
+
+<!-- 💌 Card -->
+<div class="card">
+    <h2>I’m Truly Sorry 🤍</h2>
+    <p>
+        If I could take back the hurt, I would.  
+        If I could hold your heart gently right now, I would.
+        <br><br>
+        All I ask is one chance  
+        to make things right.
+    </p>
+    <button onclick="location.href='page4.html'"
+style="
+margin-top:25px;
+padding:12px 28px;
+border:none;
+border-radius:25px;
+background:#b0004b;
+color:white;
+font-size:15px;
+cursor:pointer;
+">
+One Last Page 🤍 →
+</button>
+
+</div>
+
+<!-- ✨ Sparkle Trail -->
+<script>
+document.addEventListener("click", function(e) {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 1000);
+});
+</script>
+
+</body>
+</html>

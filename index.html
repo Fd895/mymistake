@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤍</title>
+<div class="name-reveal">
+    <span id="name"></span>
+</div>
+
+<style>
+body{
+margin:0;height:100vh;overflow:hidden;
+display:flex;justify-content:center;align-items:center;
+background:radial-gradient(circle,#2b1b23,#0f0a0d);
+font-family:'Segoe UI',sans-serif;cursor:pointer;
+}
+.petals span{position:fixed;top:-50px;font-size:20px;
+animation:fall 12s linear infinite;opacity:.7;}
+.petals span:nth-child(1){left:10%}
+.petals span:nth-child(2){left:30%;animation-delay:3s}
+.petals span:nth-child(3){left:50%;animation-delay:6s}
+.petals span:nth-child(4){left:70%;animation-delay:2s}
+.petals span:nth-child(5){left:90%;animation-delay:5s}
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+
+.candle{position:absolute;width:500px;height:500px;
+background:radial-gradient(circle,rgba(255,200,150,.3),transparent 60%);
+animation:flicker 3s infinite alternate;}
+@keyframes flicker{from{opacity:.6}to{opacity:.9}}
+
+.card{
+z-index:2;background:rgba(255,255,255,.95);
+padding:45px;width:360px;border-radius:30px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,180,180,.6),0 30px 60px rgba(0,0,0,.4);
+animation:fadeUp 1.5s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1}}
+
+button{
+margin-top:25px;padding:12px 30px;
+border:none;border-radius:25px;
+background:#b0004b;color:white;font-size:15px;
+cursor:pointer;transition:.3s;
+}
+button:hover{transform:scale(1.08)}
+
+.sparkle{position:fixed;pointer-events:none;font-size:14px;
+animation:spark 1s forwards;}
+@keyframes spark{to{opacity:0;transform:scale(2) translateY(-20px)}}
+.name-reveal {
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: 500;
+    color: #b0004b;
+    letter-spacing: 3px;
+}
+
+#name::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+<div class="petals"><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span></div>
+<div class="candle"></div>
+
+<div class="card">
+<h2>Dear Daanu… 🤍</h2>
+<p>
+If you’re here,  
+it means you still matter to me.  
+Please give me a moment of your heart.
+</p>
+<div class="name-reveal">
+    <span id="name"></span>
+</div>
+
+<button onclick="location.href='page2.html'">Continue →</button>
+</div>
+
+<script>
+
+const text = "Danish Sahab";   // 💌 CHANGE NAME HERE
+let index = 0;
+
+function typeName() {
+    if (index < text.length) {
+        document.getElementById("name").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeName, 250);
+    }
+}
+
+window.onload = typeName;
+
+document.addEventListener("click",e=>{
+let s=document.createElement("div");
+s.className="sparkle";s.innerHTML="✨";
+s.style.left=e.clientX+"px";
+s.style.top=e.clientY+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1000);
+});
+</script>
+</body>
+</html>

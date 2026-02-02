@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You, Always 🤍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #24141c, #0b070a);
+    font-family: 'Segoe UI', sans-serif;
+    cursor: pointer;
+}
+
+/* 🌸 Falling Petals */
+.petals span {
+    position: fixed;
+    top: -50px;
+    font-size: 20px;
+    animation: fall 14s linear infinite;
+    opacity: 0.75;
+}
+
+.petals span:nth-child(1) { left: 8%; }
+.petals span:nth-child(2) { left: 28%; animation-delay: 3s; }
+.petals span:nth-child(3) { left: 48%; animation-delay: 6s; }
+.petals span:nth-child(4) { left: 68%; animation-delay: 2s; }
+.petals span:nth-child(5) { left: 88%; animation-delay: 5s; }
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+    }
+}
+
+/* 🕯️ Candle Glow (warmer for love) */
+.candle {
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(255,170,140,0.35), transparent 60%);
+    animation: flicker 3.5s infinite alternate;
+    z-index: 0;
+}
+
+@keyframes flicker {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+
+/* 💌 Card */
+.card {
+    position: relative;
+    z-index: 2;
+    width: 370px;
+    padding: 50px;
+    text-align: center;
+    background: rgba(255,255,255,0.96);
+    border-radius: 32px;
+    animation: fadeUp 1.6s ease;
+    box-shadow:
+        0 0 35px rgba(255,150,180,0.7),
+        0 35px 70px rgba(0,0,0,0.45);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    color: #b0004b;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+p {
+    color: #555;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* 💖 Heart Pulse */
+.heart {
+    font-size: 40px;
+    margin-top: 22px;
+    animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* ✨ Sparkles */
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 15px;
+    animation: spark 1.1s forwards;
+}
+
+@keyframes spark {
+    to {
+        opacity: 0;
+        transform: scale(2.2) translateY(-25px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 Petals -->
+<div class="petals">
+    <span>🌸</span>
+    <span>🌸</span>
+    <span>🌸</span>
+    <span>🌸</span>
+    <span>🌸</span>
+</div>
+
+<!-- 🕯️ Candle -->
+<div class="candle"></div>
+
+<!-- 💌 Card -->
+<div class="card">
+    <h2>One Last Thing… 🤍</h2>
+    <p>
+        Beyond apologies and mistakes,  
+        there is something that never changed.
+        <br><br>
+        My care.  
+        My respect.  
+        My feelings for you.
+        <br><br>
+        If love means choosing you again
+        I would, without hesitation.
+    </p>
+    <div class="heart">🤍</div>
+</div>
+
+<!-- ✨ Sparkle Trail -->
+<script>
+document.addEventListener("click", function(e) {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 1100);
+});
+</script>
+
+</body>
+</html>
